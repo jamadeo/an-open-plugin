@@ -1,0 +1,11 @@
+---
+description: Enforce Open Plugin path and manifest naming conventions while editing this plugin.
+alwaysApply: true
+globs:
+  - "**/.plugin/plugin.json"
+  - "**/*.json"
+  - "**/*.md"
+  - "**/*.mdc"
+---
+
+When editing this Open Plugin, keep component directories at the plugin root, keep `.plugin/` limited to `plugin.json`, and ensure manifest-relative paths start with `./` and never use `../` traversal.

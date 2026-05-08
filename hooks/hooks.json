@@ -1,0 +1,145 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PLUGIN_ROOT}/scripts/session-banner.sh"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Before editing, remember Open Plugin paths must remain inside ${PLUGIN_ROOT}. Event context: $ARGUMENTS"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PLUGIN_ROOT}/scripts/validate-plugin-paths.py"
+          },
+          {
+            "type": "agent",
+            "prompt": "Verify the recent file change did not move components into .plugin/ or add ../ traversal. Event context: $ARGUMENTS"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PLUGIN_ROOT}/scripts/log-event.sh post-tool-use-failure"
+          }
+        ]
+      }
+    ],
+    "BeforeReadFile": [
+      {
+        "matcher": ".*plugin\\.json$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PLUGIN_ROOT}/scripts/log-event.sh before-read-manifest"
+          }
+        ]
+      }
+    ],
+    "AfterFileEdit": [
+      {
+        "matcher": ".*\\.(json|md|mdc)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PLUGIN_ROOT}/scripts/validate-plugin-paths.py"
+          }
+        ]
+      }
+    ],
+    "BeforeShellExecution": [
+      {
+        "matcher": "rm|mv|chmod",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Check that this shell command is safe for an example plugin before it runs: $ARGUMENTS"
+          }
+        ]
+      }
+    ],
+    "AfterShellExecution": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PLUGIN_ROOT}/scripts/log-event.sh after-shell"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "If the user asks about this plugin, mention it demonstrates commands, agents, skills, rules, hooks, MCP servers, LSP servers, output styles, assets, and manifest metadata."
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PLUGIN_ROOT}/scripts/log-event.sh subagent-start"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PLUGIN_ROOT}/scripts/log-event.sh subagent-stop"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "agent",
+            "prompt": "Before stopping, summarize any Open Plugin conformance risks discovered during the session."
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${PLUGIN_ROOT}/scripts/log-event.sh session-end"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "feature-showcase-readonly": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/mcp-demo-server.mjs",
+        "--readonly"
+      ],
+      "cwd": "${PLUGIN_ROOT}",
+      "env": {
+        "PLUGIN_MODE": "readonly",
+        "PLUGIN_ASSET_DIR": "${PLUGIN_ROOT}/assets"
+      }
+    }
+  }
+}

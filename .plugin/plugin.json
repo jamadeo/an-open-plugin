@@ -1,0 +1,61 @@
+{
+  "name": "open-plugin-feature-showcase",
+  "version": "1.0.0",
+  "description": "An example Open Plugin that demonstrates every component type and manifest feature in the v1.0.0 specification.",
+  "author": {
+    "name": "Example Plugin Author",
+    "email": "author@example.com",
+    "url": "https://example.com/open-plugin-author"
+  },
+  "homepage": "https://example.com/open-plugin-feature-showcase",
+  "repository": "https://github.com/example/open-plugin-feature-showcase",
+  "license": "MIT",
+  "logo": "./assets/logo.svg",
+  "keywords": [
+    "open-plugins",
+    "example",
+    "skills",
+    "agents",
+    "rules",
+    "hooks",
+    "mcp",
+    "lsp"
+  ],
+  "commands": [
+    "./custom/commands/"
+  ],
+  "agents": [
+    "./custom/agents/"
+  ],
+  "skills": {
+    "paths": [
+      "./custom/skills/"
+    ],
+    "exclusive": false
+  },
+  "rules": [
+    "./custom/rules/"
+  ],
+  "hooks": {
+    "paths": [
+      "./config/extra-hooks.json"
+    ],
+    "exclusive": false
+  },
+  "mcpServers": {
+    "paths": [
+      "./config/extra-mcp.json"
+    ],
+    "exclusive": false
+  },
+  "lspServers": {
+    "paths": [
+      "./config/extra-lsp.json"
+    ],
+    "exclusive": false
+  },
+  "outputStyles": [
+    "./styles/",
+    "./custom-output-styles/plugin-teacher.md"
+  ]
+}

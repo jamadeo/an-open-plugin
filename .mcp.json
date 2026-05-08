@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "feature-showcase": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/mcp-demo-server.mjs"
+      ],
+      "cwd": "${PLUGIN_ROOT}",
+      "env": {
+        "PLUGIN_DATA_DIR": "${PLUGIN_ROOT}/data"
+      }
+    }
+  }
+}

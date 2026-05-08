@@ -1,0 +1,7 @@
+---
+description: Keep JSON examples human-readable and deterministic.
+alwaysApply: false
+globs: "**/*.json"
+---
+
+Format JSON with two-space indentation, stable key ordering when practical, and no comments. Prefer explicit arrays for multiple component paths.

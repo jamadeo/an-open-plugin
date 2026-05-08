@@ -1,0 +1,26 @@
+{
+  "python-example": {
+    "command": "pyright-langserver",
+    "args": [
+      "--stdio"
+    ],
+    "extensionToLanguage": {
+      ".py": "python",
+      ".pyi": "python"
+    },
+    "transport": "stdio",
+    "env": {
+      "PYRIGHT_PYTHON_FORCE_VERSION": "latest"
+    },
+    "initializationOptions": {},
+    "settings": {
+      "python": {
+        "analysis": {
+          "typeCheckingMode": "basic"
+        }
+      }
+    },
+    "restartOnCrash": true,
+    "maxRestarts": 2
+  }
+}
